@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+    <head><title>Display</title></head>
+    <style>
+        body{
+            background-color:rgb(164, 183, 218)
+        }
+        table{
+            align-items:center;
+            text-align:center;
+            padding:20px;
+            justify-content:center;
+            width:60%;
+        }
+        td{
+            padding:10px;
+            background-color:white
+        }
+        thead{
+            padding:10px;
+            background-color:green;
+            color:white;
+        }
+    </style>
+    <body>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="data"></tbody>
+        </table>
+        <script>
+            let users=JSON.parse(localStorage.getItem("users")) || [];
+            function display(){
+                let output="";
+                users.forEach((u,index)=>{
+                    output+=`
+                    <tr>
+                        <td>${u.name}</td>
+                        <td>${u.email}</td>
+                        <td onclick="deleteUser(${index})"><button>Delete user</button></td>
+                    </tr>
+                    `;
+                });
+                document.getElementById('data').innerHTML=output;
+
+            }
+            function deleteUser(i){
+                users.splice(i,1);
+                localStorage.setItem("users",JSON.stringify(users));
+                display();
+            }
+            display();
+        </script>
+    </body>
+</html>
